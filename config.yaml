@@ -1,0 +1,32 @@
+api:
+  base_url: "https://semantic-brandea-banao-dc049ed0.koyeb.app"
+  register_endpoint: "/register"
+  login_endpoint: "/login"
+  virtualservice_endpoint: "/api/virtualservice"
+  tenants_endpoint: "/api/tenant"
+  service_engines_endpoint: "/api/serviceengine"
+  timeout: 30
+
+credentials:
+  username: "karan02"
+  password: "karan2002"
+
+test_cases:
+  - name: "Test Case 1: Disable Virtual Service"
+    target_vs_name: "backend-vs-t1r_1000-1"
+    stages:
+      - name: "Pre-Fetcher"
+        description: "Fetch all tenants, virtual services, and service engines"
+      - name: "Pre-Validation"
+        description: "Validate target virtual service is enabled"
+      - name: "Task/Trigger"
+        description: "Disable the virtual service"
+        payload:
+          enabled: false
+      - name: "Post-Validation"
+        description: "Verify virtual service is disabled"
+
+parallel_execution:
+  enabled: true
+  max_workers: 4
+  method: "threading"  # Options: threading, multiprocessing, asyncio
